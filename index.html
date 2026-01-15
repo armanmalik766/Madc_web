@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharashtra Airport Development Company Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        @keyframes custom-ping {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes planeFly {
+            0% {
+                transform: translateX(-100px) translateY(50px) rotate(-10deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(1200px) translateY(-50px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        .animate-custom-ping {
+            animation: custom-ping 2s ease-in-out infinite;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .animate-plane-fly {
+            animation: planeFly 2s ease-in-out forwards;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        #root {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .madc-logo-text {
+            color: #006699;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .madc-tagline {
+            color: #444;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .madc-cin {
+            color: #666;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+        }
+
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 20px;
+        }
+
+        .voice-bar {
+            width: 3px;
+            background: linear-gradient(to top, #3b82f6, #60a5fa);
+            border-radius: 3px;
+            animation: voiceWave 1.2s ease-in-out infinite;
+        }
+
+        .voice-bar:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .voice-bar:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .voice-bar:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .voice-bar:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes voiceWave {
+
+            0%,
+            100% {
+                height: 5px;
+            }
+
+            50% {
+                height: 20px;
+            }
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .region-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .region-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .region-card:hover::before {
+            left: 100%;
+        }
+
+        .airport-marker {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-background {
+            background: white;
+        }
+
+        .flying-plane {
+            position: absolute;
+            z-index: 100;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="module">
+        import React, { useState, useEffect, useRef } from 'https://esm.sh/react@18.2.0';
+        import ReactDOM from 'https://esm.sh/react-dom@18.2.0/client';
+
+        import {
+            Plane,
+            PlaneTakeoff,
+            ZoomIn,
+            ZoomOut,
+            Maximize,
+            X,
+            CheckCircle2,
+            MapPin,
+            Info,
+            Volume2,
+            ChevronLeft,
+            ChevronRight,
+            Play,
+            Pause,
+            Users,
+            Building,
+            Navigation,
+            Globe,
+            Clock,
+            Shield,
+            Navigation2
+        } from 'https://esm.sh/lucide-react@0.244.0';
+
+
+
+        // MADC Airports from your image with detailed information
+        const AIRPORTS = [
+            {
+                id: 'dhule',
+                name: 'Dhule Airport',
+                location: 'Dhule',
+                x: 360,
+                y: 220,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1800m', 'VFR Operations', 'Training Base', 'ATC Services', 'Fuel Station'],
+                description: 'Serving the Khandesh region of Northern Maharashtra.',
+                fullDescription: `Established: 2010 | Area: 250 hectares | Daily Flights: 12+
+Dhule Airport serves as a crucial regional connectivity hub for the Khandesh region. With a 1800m runway capable of handling ATR-72 and similar aircraft, it supports both commercial and training operations. The airport features modern ATC services, fueling facilities, and basic passenger amenities. It plays a vital role in connecting agricultural and industrial sectors of Northern Maharashtra to major economic centers.`,
+                images: [
+                    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1569511162775-1148e1d8289e?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '50,000+ annually',
+                    flights: '12+ daily',
+                    cargo: '2,000+ tons',
+                    established: '2010',
+                    area: '250 hectares'
+                },
+                region: 'Khandesh'
+            },
+            {
+                id: 'amravati',
+                name: 'Amravati Airport',
+                location: 'Amravati',
+                x: 600,
+                y: 200,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1700m', 'Regional Hub', 'Night Landing', 'Cargo Facility', 'Weather Station'],
+                description: 'Gateway to the cotton-rich Vidarbha region of Eastern Maharashtra.',
+                fullDescription: `Established: 2008 | Area: 320 hectares | Daily Flights: 15+
+Amravati Airport serves as a key transportation hub for the agricultural and industrial sectors of Eastern Maharashtra. With its 1700m runway, it handles both passenger and cargo flights. The airport features night landing capabilities, modern weather monitoring systems, and supports regional connectivity for business and agricultural exports. Expansion plans include runway extension to accommodate larger aircraft.`,
+                images: [
+                    'https://images.unsplash.com/photo-1590732823181-3fd083a2133e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1436491865332-7a61a109c052?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '120,000+ annually',
+                    flights: '15+ daily',
+                    cargo: '5,000+ tons',
+                    established: '2008',
+                    area: '320 hectares'
+                },
+                region: 'Vidarbha'
+            },
+            {
+                id: 'yavatmal',
+                name: 'Yavatmal Airport',
+                location: 'Yavatmal',
+                x: 850,
+                y: 320,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1400m', 'Agricultural Services', 'Charter Flights', 'Pilot Training', 'Emergency Services'],
+                description: 'Connecting the cotton-growing heartland of Yavatmal district.',
+                fullDescription: `Established: 2015 | Area: 180 hectares | Daily Flights: 8+
+Yavatmal Airport plays a critical role in supporting the agricultural economy of the region. Primarily serving charter and training operations, the airport facilitates agricultural consulting services, emergency medical flights, and government operations. With plans for expansion, it aims to enhance connectivity for the cotton trade and regional development initiatives.`,
+                images: [
+                    'https://images.unsplash.com/photo-1566433331575-d3506b3f710b?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1561124288-8303f2b8d5e7?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '30,000+ annually',
+                    flights: '8+ daily',
+                    cargo: '1,500+ tons',
+                    established: '2015',
+                    area: '180 hectares'
+                },
+                region: 'Vidarbha'
+            },
+            {
+                id: 'gadchiroli',
+                name: 'Gadchiroli Airstrip',
+                location: 'Gadchiroli',
+                x: 1190,
+                y: 400,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Regional',
+                features: ['Runway: 1200m', 'Strategic Location', 'Forest Access', 'Emergency Response', 'Government Use'],
+                description: 'Crucial airstrip for the forest-rich easternmost district.',
+                fullDescription: `Established: 2018 | Area: 150 hectares | Daily Flights: 5+
+Gadchiroli Airstrip serves as a vital link for the remote forest regions of Eastern Maharashtra. Primarily used for government operations, emergency services, and forest department activities, it provides essential connectivity in challenging terrain. The airstrip supports medical evacuation, disaster response, and administrative services for tribal communities.`,
+                images: [
+                    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1615592389070-be97e074719e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '15,000+ annually',
+                    flights: '5+ daily',
+                    cargo: '800+ tons',
+                    established: '2018',
+                    area: '150 hectares'
+                },
+                region: 'Vidarbha'
+            },
+            {
+                id: 'chandrapur',
+                name: 'Chandrapur Airport',
+                location: 'Chandrapur',
+                x: 1010,
+                y: 350,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1800m', 'Industrial Hub', 'Wildlife Tourism', 'Mining Support', 'Cargo Terminal'],
+                description: 'Gateway to Tadoba Tiger Reserve and industrial mining district.',
+                fullDescription: `Established: 2012 | Area: 280 hectares | Daily Flights: 10+
+Chandrapur Airport serves dual purposes: supporting industrial operations in one of Maharashtra's major mining districts and facilitating eco-tourism to Tadoba-Andhari Tiger Reserve. The airport handles both passenger flights for wildlife enthusiasts and cargo operations for industrial logistics. Future developments focus on enhancing tourism infrastructure.`,
+                images: [
+                    'https://images.unsplash.com/photo-1615592389070-be97e074719e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1590732823181-3fd083a2133e?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '80,000+ annually',
+                    flights: '10+ daily',
+                    cargo: '3,500+ tons',
+                    established: '2012',
+                    area: '280 hectares'
+                },
+                region: 'Vidarbha'
+            },
+            {
+                id: 'shirdi',
+                name: 'Shirdi International Airport',
+                location: 'Shirdi',
+                x: 380,
+                y: 280,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'International',
+                features: ['Runway: 3000m', 'Pilgrimage Hub', 'Modern Terminal', 'Night Operations', 'Cargo Facility'],
+                description: 'Serving millions of devotees visiting the Sai Baba Temple.',
+                fullDescription: `Established: 2017 | Area: 400 hectares | Daily Flights: 25+
+Shirdi International Airport is one of Maharashtra's most modern airports, built specifically to serve religious tourism. With a 3000m runway capable of handling wide-body aircraft, it connects Shirdi to domestic and international destinations. The airport features state-of-the-art passenger facilities, efficient baggage handling, and specialized services for elderly and differently-abled pilgrims.`,
+                images: [
+                    'https://images.unsplash.com/photo-1596701062351-be5f6a45556d?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1569511162775-1148e1d8289e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1540452798290-4ad903746b4a?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '1.8M+ annually',
+                    flights: '25+ daily',
+                    cargo: '15,000+ tons',
+                    established: '2017',
+                    area: '400 hectares'
+                },
+                region: 'Marathwada'
+            },
+            {
+                id: 'nanded',
+                name: 'Sri Guru Gobind Singh Ji Airport',
+                location: 'Nanded',
+                x: 750,
+                y: 500,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 2000m', 'Sikh Pilgrimage', 'Extended Terminal', 'VIP Lounge', 'Prayer Room'],
+                description: 'Gateway to Takht Sri Hazur Sahib, one of Sikhism\'s five takhts.',
+                fullDescription: `Established: 2008 | Area: 350 hectares | Daily Flights: 18+
+Nanded Airport serves as the primary gateway for Sikh pilgrims visiting Takht Sri Hazur Sahib. The airport has undergone significant expansion to accommodate growing religious tourism. Special facilities include dedicated prayer rooms, langar (community kitchen) services, and pilgrim assistance centers. The airport plays a crucial role in connecting the Marathwada region to national networks.`,
+                images: [
+                    'https://images.unsplash.com/photo-1615806093751-50e588496660?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1590732823181-3fd083a2133e?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1566433331575-d3506b3f710b?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '700,000+ annually',
+                    flights: '18+ daily',
+                    cargo: '8,000+ tons',
+                    established: '2008',
+                    area: '350 hectares'
+                },
+                region: 'Marathwada'
+            },
+            {
+                id: 'purandar',
+                name: 'Purandar Airport (Pune)',
+                location: 'Purandar, Pune',
+                x: 300,
+                y: 320,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Under Construction',
+                features: ['Runway: 4000m (Planned)', 'International Standards', 'Cargo Hub', 'MRO Facility', 'Logistics Park'],
+                description: 'Future international airport for Pune Metropolitan Region.',
+                fullDescription: `Planned Opening: 2026 | Area: 2400 hectares | Projected Flights: 200+ daily
+Purandar Airport is a greenfield international airport project designed to serve the growing Pune Metropolitan Region. Upon completion, it will feature one of India's longest runways at 4000m, capable of handling the largest commercial aircraft. The project includes plans for a major cargo hub, aircraft maintenance facilities, and an integrated logistics park to support Pune's industrial growth.`,
+                images: [
+                    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1436491865332-7a61a109c052?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: 'Projected: 50M+ annually',
+                    flights: 'Projected: 200+ daily',
+                    cargo: 'Projected: 1M+ tons',
+                    established: '2026 (Planned)',
+                    area: '2400 hectares'
+                },
+                region: 'Western Maharashtra'
+            },
+            {
+                id: 'latur',
+                name: 'Latur Airport',
+                location: 'Latur',
+                x: 700,
+                y: 580,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1900m', 'Educational Hub', 'Business Center', 'Cargo Services', 'Weather Radar'],
+                description: 'Connecting the educational and commercial center of Marathwada.',
+                fullDescription: `Established: 2011 | Area: 290 hectares | Daily Flights: 12+
+Latur Airport serves as a vital link for the educational institutions and commercial enterprises of the Marathwada region. With modern navigation aids and weather monitoring systems, it ensures reliable operations. The airport supports student mobility, business travel, and agricultural exports, playing a key role in regional economic development.`,
+                images: [
+                    'https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '150,000+ annually',
+                    flights: '12+ daily',
+                    cargo: '4,000+ tons',
+                    established: '2011',
+                    area: '290 hectares'
+                },
+                region: 'Marathwada'
+            },
+            {
+                id: 'baramati',
+                name: 'Baramati Airport',
+                location: 'Baramati',
+                x: 300,
+                y: 400,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1600m', 'Agricultural Research', 'Pilot Training', 'Experimental Flights', 'Corporate Jets'],
+                description: 'Supporting agricultural research and aviation training.',
+                fullDescription: `Established: 1995 | Area: 220 hectares | Daily Flights: 15+
+Baramati Airport serves multiple purposes: as a base for agricultural research flights, pilot training operations, and corporate aviation. The airport is closely associated with agricultural universities and research institutions, facilitating aerial surveys and experimental flights. It also hosts regular aviation training programs and serves private aircraft operations.`,
+                images: [
+                    'https://images.unsplash.com/photo-1436491865332-7a61a109c052?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '40,000+ annually',
+                    flights: '15+ daily',
+                    cargo: '1,800+ tons',
+                    established: '1995',
+                    area: '220 hectares'
+                },
+                region: 'Western Maharashtra'
+            },
+            {
+                id: 'dharashiv',
+                name: 'Dharashiv Airport',
+                location: 'Dharashiv',
+                x: 450,
+                y: 420,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1700m', 'Historical Tourism', 'Regional Connectivity', 'Basic Amenities', 'Fuel Services'],
+                description: 'Gateway to historical sites and cultural heritage of Osmanabad district.',
+                fullDescription: `Established: 2013 | Area: 240 hectares | Daily Flights: 8+
+Dharashiv Airport enhances connectivity to the historical and cultural sites of the region, including the famous Tuljapur Temple and medieval forts. The airport supports both tourism and regional commerce, with facilities for basic passenger services and aircraft fueling. Development plans focus on improving terminal facilities to accommodate growing tourist traffic.`,
+                images: [
+                    'https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '60,000+ annually',
+                    flights: '8+ daily',
+                    cargo: '2,500+ tons',
+                    established: '2013',
+                    area: '240 hectares'
+                },
+                region: 'Marathwada'
+            },
+            {
+                id: 'phaltan',
+                name: 'Phaltan Airstrip',
+                location: 'Phaltan',
+                x: 320,
+                y: 420,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Regional',
+                features: ['Runway: 1300m', 'Agricultural Support', 'Charter Operations', 'Emergency Landing', 'Training Base'],
+                description: 'Supporting agricultural and industrial activities in Satara district.',
+                fullDescription: `Established: 2005 | Area: 160 hectares | Daily Flights: 6+
+Phaltan Airstrip primarily serves agricultural operations, charter flights, and pilot training. Located in an important agricultural region, it facilitates aerial surveys, crop monitoring, and agricultural extension services. The airstrip also serves as an emergency landing site and supports local industrial activities through charter operations.`,
+                images: [
+                    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1561124288-8303f2b8d5e7?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '20,000+ annually',
+                    flights: '6+ daily',
+                    cargo: '1,200+ tons',
+                    established: '2005',
+                    area: '160 hectares'
+                },
+                region: 'Western Maharashtra'
+            },
+            {
+                id: 'solapur',
+                name: 'Solapur Airport (Boramani)',
+                location: 'Solapur',
+                x: 440,
+                y: 650,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1800m', 'Textile Industry', 'Pilgrimage Access', 'Cargo Terminal', 'Night Operations'],
+                description: 'Connecting the textile hub and pilgrimage center of Southern Maharashtra.',
+                fullDescription: `Established: 1998 | Area: 310 hectares | Daily Flights: 20+
+Solapur Airport serves dual economic purposes: supporting the region's textile industry and facilitating pilgrimage tourism to Pandharpur. The airport handles significant cargo traffic related to textile exports while also serving passengers visiting religious sites. Recent upgrades have improved night operations and cargo handling capabilities.`,
+                images: [
+                    'https://images.unsplash.com/photo-1561124288-8303f2b8d5e7?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '350,000+ annually',
+                    flights: '20+ daily',
+                    cargo: '12,000+ tons',
+                    established: '1998',
+                    area: '310 hectares'
+                },
+                region: 'Southern Maharashtra'
+            },
+            {
+                id: 'karad',
+                name: 'Karad Airport',
+                location: 'Karad',
+                x: 300,
+                y: 480,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1500m', 'River Confluence', 'Regional Business', 'Medical Services', 'Charter Ops'],
+                description: 'Strategically located near the confluence of Koyna and Krishna rivers.',
+                fullDescription: `Established: 2003 | Area: 200 hectares | Daily Flights: 10+
+Karad Airport serves as an important regional business and medical services hub. Its strategic location near major river systems makes it valuable for regional connectivity. The airport supports business travel, medical evacuation services, and charter operations, playing a crucial role in the economic development of Western Maharashtra.`,
+                images: [
+                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1561124288-8303f2b8d5e7?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '90,000+ annually',
+                    flights: '10+ daily',
+                    cargo: '3,000+ tons',
+                    established: '2003',
+                    area: '200 hectares'
+                },
+                region: 'Western Maharashtra'
+            },
+            {
+                id: 'ratnagiri',
+                name: 'Ratnagiri Airport',
+                location: 'Ratnagiri',
+                x: 220,
+                y: 720,
+                labelOffset: { x: 60, y: -30 }
+                ,
+                type: 'Domestic',
+                features: ['Runway: 1500m', 'Coastal Tourism', 'Alphonso Mango Export', 'Fishing Industry', 'Weather Station'],
+                description: 'Coastal gateway known for Alphonso mangoes and Konkan tourism.',
+                fullDescription: `Established: 1987 | Area: 230 hectares | Daily Flights: 12+
+Ratnagiri Airport plays a vital role in supporting the coastal economy of the Konkan region. It facilitates the export of famous Alphonso mangoes, supports fishing industry logistics, and enhances tourism connectivity to pristine beaches and historical forts. The airport features specialized cargo handling for agricultural products and seafood.`,
+                images: [
+                    'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800',
+                    'https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=800'
+                ],
+                stats: {
+                    passengers: '180,000+ annually',
+                    flights: '12+ daily',
+                    cargo: '8,000+ tons',
+                    established: '1987',
+                    area: '230 hectares'
+                },
+                region: 'Konkan'
+            }
+        ];
+
+        // Text-to-Speech Functionality
+        class AirportVoiceAssistant {
+            constructor() {
+                this.synth = window.speechSynthesis;
+                this.currentUtterance = null;
+                this.isSpeaking = false;
+                this.voice = null;
+
+                this.loadVoices();
+            }
+
+            loadVoices() {
+                const setVoice = () => {
+                    const voices = this.synth.getVoices();
+                    this.voice = voices.find(v => v.lang === "en-IN") ||
+                        voices.find(v => v.lang.startsWith("en")) ||
+                        voices[0];
+                };
+
+                setVoice();
+                this.synth.onvoiceschanged = setVoice;
+            }
+
+            speak(text) {
+                if (this.isSpeaking) {
+                    this.stop();
+                    return;
+                }
+
+                this.currentUtterance = new SpeechSynthesisUtterance(text);
+                if (this.voice) {
+                    this.currentUtterance.voice = this.voice;
+                }
+                this.currentUtterance.rate = 0.9;
+                this.currentUtterance.pitch = 1;
+                this.currentUtterance.volume = 1;
+
+                this.currentUtterance.onstart = () => {
+                    this.isSpeaking = true;
+                };
+
+                this.currentUtterance.onend = () => {
+                    this.isSpeaking = false;
+                };
+
+                this.currentUtterance.onerror = () => {
+                    this.isSpeaking = false;
+                };
+
+                this.synth.speak(this.currentUtterance);
+            }
+
+            stop() {
+                if (this.isSpeaking) {
+                    this.synth.cancel();
+                    this.isSpeaking = false;
+                }
+            }
+
+            isCurrentlySpeaking() {
+                return this.isSpeaking;
+            }
+        }
+
+        const ImageGallery = ({ images, currentImage, onImageChange }) => {
+            return React.createElement('div', { className: "relative w-full h-48 md:h-64 lg:h-80 animate-fade-in-up" }, [
+                React.createElement('img', {
+                    key: currentImage,
+                    src: images[currentImage],
+                    className: "w-full h-full object-cover rounded-t-2xl transition-all duration-500",
+                    alt: "Airport view",
+                    onError: (e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800';
+                    }
+                }),
+                images.length > 1 && React.createElement('div', { className: "absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2" },
+                    images.map((_, idx) =>
+                        React.createElement('button', {
+                            key: idx,
+                            onClick: () => onImageChange(idx),
+                            className: `w-2 h-2 rounded-full transition-all duration-300 ${idx === currentImage ? 'bg-white w-6' : 'bg-white/50'}`
+                        })
+                    )
+                ),
+                images.length > 1 && React.createElement(React.Fragment, null, [
+                    React.createElement('button', {
+                        key: "prev",
+                        onClick: () => onImageChange((currentImage - 1 + images.length) % images.length),
+                        className: "absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full backdrop-blur-sm transition-all duration-300 hover:scale-110"
+                    }, React.createElement(ChevronLeft, { className: "w-4 h-4" })),
+                    React.createElement('button', {
+                        key: "next",
+                        onClick: () => onImageChange((currentImage + 1) % images.length),
+                        className: "absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full backdrop-blur-sm transition-all duration-300 hover:scale-110"
+                    }, React.createElement(ChevronRight, { className: "w-4 h-4" }))
+                ])
+            ]);
+        };
+
+        const VoiceControl = ({ isPlaying, onToggle }) => {
+            return React.createElement('div', { className: "flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-100 animate-slide-in" }, [
+                React.createElement('button', {
+                    onClick: onToggle,
+                    className: "p-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
+                }, isPlaying ? React.createElement(Pause, { className: "w-5 h-5" }) : React.createElement(Play, { className: "w-5 h-5" })),
+
+                isPlaying && React.createElement('div', { className: "voice-wave" },
+                    Array.from({ length: 5 }).map((_, i) =>
+                        React.createElement('div', { key: i, className: "voice-bar" })
+                    )
+                ),
+
+                React.createElement('span', { className: "text-xs font-medium text-blue-800" },
+                    isPlaying ? "AI Voice Guide Active" : "Click for AI Voice Guide"
+                )
+            ]);
+        };
+
+        const StatsCard = ({ icon: Icon, label, value, color }) => {
+            return React.createElement('div', {
+                className: "stat-card rounded-xl p-4 flex flex-col items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            }, [
+                React.createElement('div', {
+                    className: `p-3 rounded-full mb-2 ${color}`
+                }, React.createElement(Icon, { className: "w-6 h-6 text-white" })),
+                React.createElement('div', { className: "text-2xl font-black text-blue-800 mb-1 text-center" }, value),
+                React.createElement('div', { className: "text-[10px] uppercase tracking-widest text-blue-600 font-bold text-center" }, label)
+            ]);
+        };
+
+        const AirportModal = ({ airport, onClose }) => {
+            const [currentImage, setCurrentImage] = useState(0);
+            const [voiceAssistant] = useState(() => new AirportVoiceAssistant());
+            const [isSpeaking, setIsSpeaking] = useState(false);
+
+            const handleVoiceToggle = () => {
+                if (voiceAssistant.isCurrentlySpeaking()) {
+                    voiceAssistant.stop();
+                    setIsSpeaking(false);
+                } else {
+                    const description = `${airport.name}. ${airport.fullDescription}. Serving ${airport.stats.passengers} passengers annually with ${airport.stats.flights} daily flights. Located in ${airport.region} region. Key features include: ${airport.features.join(', ')}.`;
+                    voiceAssistant.speak(description);
+                    setIsSpeaking(true);
+                }
+            };
+
+            useEffect(() => {
+                return () => voiceAssistant.stop();
+            }, [voiceAssistant]);
+
+            return React.createElement('div', {
+                className: "fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+            }, [
+                React.createElement('div', {
+                    key: 'overlay',
+                    className: "absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-800/90 to-slate-900/90 backdrop-blur-md",
+                    onClick: onClose
+                }),
+                React.createElement('div', {
+                    key: 'card',
+                    className: "relative bg-white w-full max-w-6xl h-[95vh] md:h-auto md:max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row z-[101] animate-slide-in"
+                }, [
+                    React.createElement('button', {
+                        key: 'close',
+                        onClick: onClose,
+                        className: "absolute top-4 right-4 z-[110] p-3 bg-black/50 text-white rounded-full backdrop-blur-md hover:bg-black transition-all duration-300 hover:scale-110 hover:rotate-90"
+                    }, React.createElement(X, { className: "w-5 h-5" })),
+
+                    React.createElement('div', {
+                        key: 'img-sec',
+                        className: "w-full md:w-2/5 flex flex-col border-r border-slate-200"
+                    }, [
+                        React.createElement(ImageGallery, {
+                            key: 'gallery',
+                            images: airport.images,
+                            currentImage: currentImage,
+                            onImageChange: setCurrentImage
+                        }),
+
+                        React.createElement('div', {
+                            key: 'stats',
+                            className: "p-4 border-t border-slate-200"
+                        }, [
+                            React.createElement('div', {
+                                className: "grid grid-cols-3 gap-3"
+                            }, [
+                                React.createElement(StatsCard, {
+                                    key: 'passengers',
+                                    icon: Users,
+                                    label: "Passengers",
+                                    value: airport.stats.passengers,
+                                    color: "bg-gradient-to-r from-blue-500 to-cyan-500"
+                                }),
+                                React.createElement(StatsCard, {
+                                    key: 'flights',
+                                    icon: Plane,
+                                    label: "Daily Flights",
+                                    value: airport.stats.flights,
+                                    color: "bg-gradient-to-r from-purple-500 to-pink-500"
+                                }),
+                                React.createElement(StatsCard, {
+                                    key: 'area',
+                                    icon: Navigation2,
+                                    label: "Area",
+                                    value: airport.stats.area,
+                                    color: "bg-gradient-to-r from-green-500 to-emerald-500"
+                                })
+                            ])
+                        ]),
+
+                        React.createElement('div', {
+                            key: 'voice-control',
+                            className: "p-4 border-t border-slate-200"
+                        },
+                            React.createElement(VoiceControl, {
+                                isPlaying: isSpeaking,
+                                onToggle: handleVoiceToggle
+                            })
+                        )
+                    ]),
+
+                    React.createElement('div', {
+                        key: 'text-sec',
+                        className: "flex-1 p-6 md:p-8 overflow-y-auto no-scrollbar flex flex-col"
+                    }, [
+                        React.createElement('div', {
+                            key: 'header',
+                            className: "mb-6"
+                        }, [
+                            React.createElement('div', {
+                                key: 'badge',
+                                className: "flex items-center gap-2 mb-2"
+                            }, [
+                                React.createElement('span', {
+                                    className: `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest ${airport.type === 'International' ? 'bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700' : airport.type === 'Under Construction' ? 'bg-gradient-to-r from-yellow-100 to-orange-100 text-yellow-700' : 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-700'}`
+                                }, airport.type),
+                                React.createElement('div', {
+                                    className: "flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-widest"
+                                }, [
+                                    React.createElement(MapPin, { className: "w-3 h-3" }),
+                                    `${airport.location}, ${airport.region}`
+                                ])
+                            ]),
+                            React.createElement('h2', {
+                                key: 'title',
+                                className: "text-2xl md:text-3xl font-black mb-2 leading-tight text-slate-900"
+                            }, airport.name),
+                            React.createElement('p', {
+                                key: 'desc',
+                                className: "text-slate-600 text-sm leading-relaxed italic border-l-4 border-blue-500 pl-4"
+                            }, airport.description)
+                        ]),
+
+                        React.createElement('div', {
+                            key: 'full-desc',
+                            className: "mb-8 p-5 bg-gradient-to-r from-slate-50 to-blue-50 rounded-xl border border-slate-200"
+                        }, [
+                            React.createElement('h4', {
+                                className: "text-sm font-bold text-slate-700 mb-3 flex items-center gap-2"
+                            }, [
+                                React.createElement(Info, { className: "w-4 h-4 text-blue-500" }),
+                                "Airport Details & Operations"
+                            ]),
+                            React.createElement('div', {
+                                className: "text-sm text-slate-600 leading-relaxed space-y-2"
+                            },
+                                airport.fullDescription.split('\n').map((line, idx) =>
+                                    React.createElement('p', { key: idx }, line)
+                                )
+                            )
+                        ]),
+
+                        React.createElement('div', {
+                            key: 'features',
+                            className: "space-y-4 mb-8"
+                        }, [
+                            React.createElement('h3', {
+                                className: "font-bold text-xs uppercase tracking-widest flex items-center gap-2 text-slate-400 mb-4"
+                            }, [
+                                React.createElement(CheckCircle2, { className: "w-4 h-4 text-green-500" }),
+                                'Key Features & Infrastructure'
+                            ]),
+                            React.createElement('div', {
+                                className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+                            }, airport.features.map((f, i) =>
+                                React.createElement('div', {
+                                    key: i,
+                                    className: "flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-lg hover:border-blue-300 transition-all duration-300 hover:shadow-md"
+                                }, [
+                                    React.createElement('div', {
+                                        className: "p-2 bg-blue-100 rounded-lg"
+                                    },
+                                        i % 4 === 0 ? React.createElement(PlaneTakeoff, { className: "w-4 h-4 text-blue-600" })
+                                            :
+                                            i % 4 === 1 ? React.createElement(Building, { className: "w-4 h-4 text-blue-600" }) :
+                                                i % 4 === 2 ? React.createElement(Navigation, { className: "w-4 h-4 text-blue-600" }) :
+                                                    React.createElement(Shield, { className: "w-4 h-4 text-blue-600" })
+                                    ),
+                                    React.createElement('span', {
+                                        className: "text-sm font-medium text-slate-700"
+                                    }, f)
+                                ])
+                            ))
+                        ]),
+
+                        React.createElement('div', {
+                            key: 'actions',
+                            className: "mt-auto pt-6 flex flex-col sm:flex-row gap-3"
+                        }, [
+                            React.createElement('button', {
+                                onClick: handleVoiceToggle,
+                                className: "flex-1 py-4 bg-gradient-to-r from-blue-100 to-purple-100 hover:from-blue-200 hover:to-purple-200 text-blue-700 rounded-xl font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 border border-blue-200"
+                            }, [
+                                isSpeaking ? React.createElement(Pause, { className: "w-4 h-4" }) : React.createElement(Volume2, { className: "w-4 h-4" }),
+                                isSpeaking ? "Pause AI Guide" : "Hear AI Guide"
+                            ]),
+                            React.createElement('button', {
+                                onClick: onClose,
+                                className: "flex-1 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-bold text-sm uppercase tracking-widest shadow-lg shadow-blue-200 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                            }, 'Return to Map')
+                        ])
+                    ])
+                ])
+            ]);
+        };
+
+        const FlyingPlane = ({ startX, startY, endX, endY, onComplete }) => {
+            const [position, setPosition] = useState({ x: startX, y: startY });
+
+            useEffect(() => {
+                const duration = 2000;
+                const startTime = Date.now();
+
+                const animate = () => {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    setPosition({
+                        x: startX + (endX - startX) * progress,
+                        y: startY + (endY - startY) * progress
+                    });
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        setTimeout(onComplete, 300);
+                    }
+                };
+
+                requestAnimationFrame(animate);
+            }, [startX, startY, endX, endY, onComplete]);
+
+            return React.createElement('div', {
+                className: "flying-plane",
+                style: {
+                    left: `${position.x}px`,
+                    top: `${position.y}px`,
+                    transform: 'rotate(45deg)'
+                }
+            }, React.createElement(Plane, { className: "w-12 h-12 text-blue-600" }));
+        };
+
+        const App = () => {
+            const [selectedAirport, setSelectedAirport] = useState(null);
+            const [scale, setScale] = useState(1);
+            const [position, setPosition] = useState({ x: 0, y: 0 });
+            const [isDragging, setIsDragging] = useState(false);
+            const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+            const [hoveredAirport, setHoveredAirport] = useState(null);
+            const [flyingPlane, setFlyingPlane] = useState(null);
+            const mapRef = useRef(null);
+
+            // BUG FIX #3: Drag-stop logic moved to App component
+            useEffect(() => {
+                const stopDrag = () => setIsDragging(false);
+                window.addEventListener("mouseup", stopDrag);
+                return () => window.removeEventListener("mouseup", stopDrag);
+            }, []);
+
+            // BUG FIX #2: Pre-calculate floating planes
+            const floatingPlanes = useRef(
+                Array.from({ length: 6 }, (_, i) => ({
+                    id: i,
+                    left: Math.random() * 100,
+                    top: Math.random() * 100,
+                    delay: i * 0.8
+                }))
+            ).current;
+
+            const handleZoom = (delta) => {
+                setScale(prev => {
+                    const newScale = Math.min(Math.max(prev + delta, 0.5), 5);
+                    return newScale;
+                });
+            };
+
+            const resetView = () => {
+                setScale(1);
+                setPosition({ x: 0, y: 0 });
+            };
+
+            const handleAirportClick = (airport, event) => {
+                event.stopPropagation();
+
+                // ✅ REMOVE hover immediately on click
+                setHoveredAirport(null);
+
+
+                if (mapRef.current) {
+                    const rect = mapRef.current.getBoundingClientRect();
+                    const startX = 100;
+                    const startY = window.innerHeight / 2;
+                    const endX = event.clientX - rect.left;
+                    const endY = event.clientY - rect.top;
+
+                    setFlyingPlane({
+                        startX, startY, endX, endY,
+                        onComplete: () => {
+                            setFlyingPlane(null);
+                            setSelectedAirport(airport);
+                        }
+                    });
+                } else {
+                    setSelectedAirport(airport);
+                }
+            };
+
+            const onMouseDown = (e) => {
+                if (scale === 1) return;
+                setIsDragging(true);
+                setDragStart({
+                    x: e.clientX - position.x,
+                    y: e.clientY - position.y
+                });
+            };
+
+            const onMouseMove = (e) => {
+                if (!isDragging || scale === 1) return;
+                setPosition({
+                    x: e.clientX - dragStart.x,
+                    y: e.clientY - dragStart.y
+                });
+            };
+
+            const onMouseUp = () => setIsDragging(false);
+
+            return React.createElement('div', { className: "flex flex-col h-full bg-gradient-to-br from-slate-50 to-blue-50 overflow-hidden" }, [
+                // BUG FIX #2: Render floating planes inside JSX
+                floatingPlanes.map(p =>
+                    React.createElement('div', {
+                        key: `float-${p.id}`,
+                        className: "absolute animate-float",
+                        style: {
+                            left: `${p.left}%`,
+                            top: `${p.top}%`,
+                            animationDelay: `${p.delay}s`,
+                            opacity: 0.2
+                        }
+                    }, React.createElement(Plane, { className: "w-8 h-8 text-blue-300 rotate-45" }))
+                ),
+
+                // Flying plane animation
+                flyingPlane && React.createElement(FlyingPlane, {
+                    key: "flying-plane",
+                    startX: flyingPlane.startX,
+                    startY: flyingPlane.startY,
+                    endX: flyingPlane.endX,
+                    endY: flyingPlane.endY,
+                    onComplete: flyingPlane.onComplete
+                }),
+
+                React.createElement('nav', {
+                    key: 'nav',
+                    className: "shrink-0 h-24 bg-white/90 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-6 z-50 shadow-lg"
+                }, [
+                    React.createElement('div', {
+                        key: 'logo-brand',
+                        className: "flex items-center gap-4"
+                    }, [
+                        React.createElement('div', {
+                            className: "flex flex-col items-center justify-center"
+                        }, [
+                            React.createElement('div', {
+                                className: "relative animate-pulse-glow"
+                            }, [
+                                React.createElement('svg', {
+                                    width: "50",
+                                    height: "50",
+                                    viewBox: "0 0 100 100"
+                                }, [
+                                    React.createElement('path', {
+                                        d: "M20 80 L50 20 L80 80",
+                                        fill: "none",
+                                        stroke: "#555",
+                                        strokeWidth: "8"
+                                    }),
+                                    React.createElement('path', {
+                                        d: "M35 80 L50 45 L65 80",
+                                        fill: "#3b82f6"
+                                    }),
+                                    React.createElement('text', {
+                                        x: "50",
+                                        y: "95",
+                                        textAnchor: "middle",
+                                        style: {
+                                            fontSize: "14px",
+                                            fontWeight: "900",
+                                            fill: "#555"
+                                        }
+                                    }, "MADC")
+                                ]),
+                                React.createElement('div', {
+                                    className: "absolute inset-0 animate-custom-ping bg-blue-500 rounded-full"
+                                })
+                            ])
+                        ]),
+                        React.createElement('div', { className: "flex flex-col" }, [
+                            React.createElement('h1', {
+                                className: "madc-logo-text text-xl md:text-2xl leading-tight"
+                            }, "Maharashtra Airport Development Company Limited"),
+                            React.createElement('p', {
+                                className: "madc-tagline"
+                            }, "we prepare grounds aiming the skies"),
+                            React.createElement('p', {
+                                className: "madc-cin"
+                            }, "CIN: U45203MH2002SGC136979 | Under Ministry of Civil Aviation, Govt. of Maharashtra")
+                        ])
+                    ]),
+                    React.createElement('div', {
+                        key: 'controls',
+                        className: "flex gap-2"
+                    }, [
+                        React.createElement('button', {
+                            onClick: () => handleZoom(0.3),
+                            className: "p-3 hover:bg-slate-100 rounded-xl transition-all duration-300 border border-slate-200 hover:border-blue-300 hover:scale-105"
+                        }, React.createElement(ZoomIn, { className: "w-5 h-5 text-blue-600" })),
+                        React.createElement('button', {
+                            onClick: () => handleZoom(-0.3),
+                            className: "p-3 hover:bg-slate-100 rounded-xl transition-all duration-300 border border-slate-200 hover:border-blue-300 hover:scale-105"
+                        }, React.createElement(ZoomOut, { className: "w-5 h-5 text-blue-600" })),
+                        React.createElement('button', {
+                            onClick: resetView,
+                            className: "p-3 hover:bg-slate-100 rounded-xl transition-all duration-300 border border-slate-200 hover:border-blue-300 hover:scale-105"
+                        }, React.createElement(Maximize, { className: "w-5 h-5 text-blue-600" }))
+                    ])
+                ]),
+
+                React.createElement('main', {
+                    key: 'main',
+                    className: "flex-1 relative overflow-hidden p-4"
+                }, [
+                    React.createElement('div', {
+                        key: 'map-container',
+                        ref: mapRef,
+                        className: "map-container w-full h-full"
+                    }, [
+                        React.createElement('div', {
+                            key: 'interaction-layer',
+                            className: `w-full h-full relative ${scale > 1 ? 'cursor-grab' : ''} ${isDragging ? 'cursor-grabbing' : ''}`,
+                            onMouseDown: onMouseDown,
+                            onMouseMove: onMouseMove,
+                            onMouseUp: onMouseUp,
+                            onMouseLeave: onMouseUp
+                        }, [
+                            React.createElement('div', {
+                                key: 'zoom-layer',
+                                className: "w-full h-full flex items-center justify-center transition-transform duration-500 ease-out map-background",
+                                style: {
+                                    transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
+                                    transition: isDragging ? 'none' : 'transform 0.3s ease-out'
+                                }
+                            }, React.createElement('svg', {
+                                viewBox: "0 0 1280 1011",
+
+                                className: "w-full h-full select-none"
+                            }, [
+                                // // Map outline with regions
+                                // React.createElement('g', {
+                                //     key: 'map-outline',
+                                //     stroke: "#4b5563",
+                                //     strokeWidth: "2",
+                                //     strokeLinejoin: "round",
+                                //     fill: "rgba(255, 255, 255, 0.8)"
+                                // }, [
+                                //     // Maharashtra outline
+                                //     React.createElement('path', {
+                                //         d: "M100,100 L300,150 L250,350 L200,400 L150,500 L200,600 L350,650 L450,600 L600,500 L700,400 L750,300 L800,200 L900,150 L950,250 L900,350 L800,400 L700,350 L600,300 L500,250 L400,200 L300,150 Z",
+                                //         fill: "rgba(191, 219, 254, 0.3)"
+                                //     }),
+
+                                //     // Region boundaries
+                                //     React.createElement('path', {
+                                //         d: "M300,150 L450,300 L400,450 L250,350",
+                                //         stroke: "#f59e0b",
+                                //         strokeWidth: "3",
+                                //         fill: "rgba(253, 224, 71, 0.1)"
+                                //     }),
+                                //     React.createElement('path', {
+                                //         d: "M450,300 L650,250 L700,400 L550,500 L400,450",
+                                //         stroke: "#8b5cf6",
+                                //         strokeWidth: "3",
+                                //         fill: "rgba(196, 181, 253, 0.1)"
+                                //     }),
+                                //     React.createElement('path', {
+                                //         d: "M650,250 L850,200 L900,350 L750,450 L700,400",
+                                //         stroke: "#ec4899",
+                                //         strokeWidth: "3",
+                                //         fill: "rgba(249, 168, 212, 0.1)"
+                                //     }),
+                                //     React.createElement('path', {
+                                //         d: "M150,500 L350,650 L550,500",
+                                //         stroke: "#10b981",
+                                //         strokeWidth: "3",
+                                //         fill: "rgba(190, 242, 100, 0.1)"
+                                //     })
+                                // ]),
+                                // ✅ REAL MAHARASHTRA MAP SVG
+                                React.createElement('image', {
+                                    href: "./Maharashtra_Divisions_Eng.svg.svg",
+                                    x: 0,
+                                    y: 0,
+                                    width: 1280,
+                                    height: 1011,
+                                    preserveAspectRatio: "xMidYMid meet"
+                                }),
+
+                                // // Airport markers
+                                AIRPORTS.map(airport => {
+                                    const lx = airport.x + airport.labelOffset.x;
+                                    const ly = airport.y + airport.labelOffset.y;
+
+                                    return React.createElement('g', {
+                                        key: airport.id,
+                                        onMouseEnter: () => !selectedAirport && setHoveredAirport(airport.id),
+                                        onMouseLeave: () => setHoveredAirport(null),
+                                        onClick: (e) => handleAirportClick(airport, e),
+                                        style: { cursor: 'pointer' }
+                                    }, [
+
+                                        /* === Connector line === */
+                                        React.createElement('line', {
+                                            x1: airport.x,
+                                            y1: airport.y,
+                                            x2: lx,
+                                            y2: ly,
+                                            stroke: '#000',
+                                            strokeWidth: '1.5',
+                                            strokeDasharray: '4 4'
+                                        }),
+
+                                        /* === Airport point === */
+                                        React.createElement('circle', {
+                                            cx: airport.x,
+                                            cy: airport.y,
+                                            r: 8,
+                                            fill: '#facc15',
+                                            stroke: '#000',
+                                            strokeWidth: 1.5
+                                        }),
+
+                                        /* === Label box === */
+                                        React.createElement('g', {
+                                            transform: `translate(${lx}, ${ly})`
+                                        }, [
+
+                                            React.createElement('rect', {
+                                                x: -45,
+                                                y: -12,
+                                                width: 90,
+                                                height: 24,
+                                                rx: 3,
+                                                fill: '#fff',
+                                                stroke: '#000',
+                                                strokeWidth: 1,
+                                                strokeDasharray: '4 2'
+                                            }),
+
+
+                                            /* Plane icon */
+                                            React.createElement('path', {
+                                                d: 'M-40 0 L-32 -4 L-30 -2 L-34 0 L-30 2 L-32 4 Z',
+                                                fill: '#000'
+                                            }),
+
+                                            /* Label text */
+                                            React.createElement('text', {
+                                                x: 5,
+                                                y: 4,
+                                                fontSize: '10',
+                                                fontWeight: '700',
+                                                fill: '#000',
+                                                textAnchor: 'middle'
+                                            }, airport.location.toUpperCase())
+                                        ])
+                                    ]);
+
+                                    const isHovered = hoveredAirport === airport.id;
+                                    return React.createElement('g', {
+                                        key: airport.id,
+                                        transform: `translate(${airport.x}, ${airport.y})`,
+                                        className: "airport-marker",
+                                        onMouseEnter: () => {
+                                            if (!selectedAirport && !flyingPlane) {
+                                                setHoveredAirport(airport.id);
+                                            }
+                                        },
+                                        onMouseLeave: () => {
+                                            if (!selectedAirport && !flyingPlane) {
+                                                setHoveredAirport(null);
+                                            }
+                                        },
+
+
+                                        onClick: (e) => handleAirportClick(airport, e)
+                                    }, [
+                                        isHovered && React.createElement('circle', {
+                                            key: 'hover-ring',
+                                            r: "25",
+                                            fill: "transparent",
+                                            stroke: "#3b82f6",
+                                            strokeWidth: "2",
+                                            className: "animate-custom-ping"
+                                        }),
+                                        React.createElement('circle', {
+                                            key: 'ping-ring',
+                                            r: "20",
+                                            fill: airport.type === 'International' ? "#3b82f6" :
+                                                airport.type === 'Under Construction' ? "#f59e0b" : "#10b981",
+                                            className: "animate-custom-ping opacity-20"
+                                        }),
+                                        React.createElement('circle', {
+                                            key: 'main-circle',
+                                            r: "16",
+                                            fill: airport.type === 'International' ? "#1e40af" :
+                                                airport.type === 'Under Construction' ? "#d97706" : "#059669",
+                                            stroke: "white",
+                                            strokeWidth: "3",
+                                            className: "transition-all duration-300"
+                                        }),
+                                        React.createElement('path', {
+                                            key: 'cross',
+                                            d: "M-4,-4 L4,4 M-4,4 L4,-4",
+                                            stroke: "#fde047",
+                                            strokeWidth: "2"
+                                        }),
+                                        React.createElement('text', {
+                                            key: 'label',
+                                            y: "35",
+                                            x: "0",
+                                            textAnchor: "middle",
+                                            className: "text-[10px] font-bold uppercase fill-slate-800 pointer-events-none tracking-tight",
+                                            style: { filter: "drop-shadow(0 1px 1px white)" }
+                                        }, airport.location.toUpperCase())
+                                    ]);
+                                })
+                            ]))
+                        ])
+                    ]),
+
+
+
+                    React.createElement('div', {
+                        key: 'legend',
+                        className: "absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-3 px-6 w-full max-w-5xl"
+                    }, [
+                        { c: 'bg-yellow-500', n: 'Domestic Airport', icon: Building },
+                        { c: 'bg-blue-600', n: 'International Airport', icon: Globe },
+                        { c: 'bg-orange-500', n: 'Under Construction', icon: Clock }
+                    ].map(z => React.createElement('div', {
+                        key: z.n,
+                        className: "region-card bg-white/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-200 shadow-lg flex items-center gap-3 hover:shadow-xl hover:-translate-y-1"
+                    }, [
+                        React.createElement('div', {
+                            className: `w-4 h-4 rounded-full ${z.c}`
+                        }),
+                        React.createElement(z.icon, { className: "w-4 h-4 text-slate-600" }),
+                        React.createElement('span', {
+                            className: "text-xs font-bold uppercase tracking-wider text-slate-700"
+                        }, z.n)
+                    ]))),
+
+                    React.createElement('div', {
+                        key: 'stats-bar',
+                        className: "absolute top-8 right-8 animate-fade-in-up"
+                    },
+                        React.createElement('div', {
+                            className: "bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg px-6 py-4"
+                        }, [
+                            React.createElement('div', {
+                                className: "flex items-center gap-3"
+                            }, [
+                                React.createElement(Plane, { className: "w-5 h-5 text-blue-500" }),
+                                React.createElement('div', { className: "text-sm font-bold text-slate-700" },
+                                    `${AIRPORTS.length} MADC Airports`
+                                ),
+                                React.createElement('div', { className: "text-xs text-slate-500" },
+                                    `| ${AIRPORTS.filter(a => a.type === 'International').length} International`
+                                )
+                            ]),
+                            React.createElement('div', {
+                                className: "text-xs text-slate-500 mt-1"
+                            }, "Click any airport for details")
+                        ])
+                    ),
+
+                    React.createElement('div', {
+                        key: 'tip',
+                        className: "absolute top-8 left-8 animate-fade-in-up"
+                    },
+                        React.createElement('div', {
+                            className: "bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-2xl px-5 py-3 shadow-lg"
+                        }, [
+                            React.createElement('div', {
+                                className: "flex items-center gap-2 text-sm font-bold"
+                            }, [
+                                React.createElement(Info, { className: "w-4 h-4" }),
+                                "Tip: Click airports to see plane animation"
+                            ])
+                        ])
+                    )
+                ]),
+
+
+                selectedAirport && React.createElement(AirportModal, {
+                    airport: selectedAirport,
+                    onClose: () => setSelectedAirport(null)
+                })
+            ]);
+        };
+
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(React.createElement(App));
+    </script>
+</body>
+
+</html>
+fine
